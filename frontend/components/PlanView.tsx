@@ -117,7 +117,11 @@ function PlanSummary({ plan, onShare, onLocate, onResetRefinements }: PlanViewPr
         </View>
         <Total value={money(plan.total)} size={32} color={colors.ink} />
       </View>
-      {savings > 0 ? <Text style={styles.savings}>Ahorrás {money(savings)} con tus promos</Text> : null}
+      {savings > 0 ? (
+        <Text style={styles.savings}>
+          Ahorrás <Text style={styles.savingsFigure}>{money(savings)}</Text> con tus promos
+        </Text>
+      ) : null}
       {failed > 0 ? (
         <View style={styles.warnRow}>
           <Ionicons name="alert-circle-outline" size={16} color={colors.warn} />
@@ -171,7 +175,7 @@ function StopCard({ stop, plan, branches, history, checked, onToggleCheck, onRej
 
         {stop.promotion ? (
           <View style={styles.promoBox}>
-            <Badge label={`−${money(stop.promotion.discount)} · ${promoHeadline(stop.promotion.promotion)}`} tone="good" />
+            <Badge label={`−${money(stop.promotion.discount)} · ${promoHeadline(stop.promotion.promotion)}`} tone="brand" />
             <Text style={styles.detail}>
               {stop.promotion.promotion.payment ? `${stop.promotion.promotion.payment}. ` : ''}
               {promoConditions(stop.promotion.promotion)}
@@ -297,6 +301,7 @@ const styles = StyleSheet.create({
   summaryLabel: { ...font.bold, color: colors.text, fontSize: 17 },
   summaryNote: { ...font.regular, color: colors.muted, fontSize: 14, marginTop: 2 },
   savings: { ...font.bold, ...font.figures, color: colors.margin, fontSize: 16, marginTop: 10 },
+  savingsFigure: { backgroundColor: colors.highlight, color: colors.margin, paddingHorizontal: 3 },
   warnRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6 },
   warnText: { ...font.medium, color: colors.warn, fontSize: 13, flex: 1 },
   summaryActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
@@ -314,7 +319,7 @@ const styles = StyleSheet.create({
   secondaryText: { ...font.medium, color: colors.ink, fontSize: 14 },
   store: { ...font.bold, fontSize: 18, lineHeight: 23, color: colors.text, marginBottom: 2 },
   amount: { ...font.bold, ...font.figures, fontSize: 18, color: colors.text },
-  bestPrice: { ...font.bold, ...font.figures, fontSize: 16, color: colors.text, backgroundColor: colors.highlight, paddingHorizontal: 4 },
+  bestPrice: { ...font.bold, ...font.figures, fontSize: 16, color: colors.text },
   branchRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 4, marginTop: 6 },
   branch: { ...font.regular, color: colors.muted, fontSize: 13, lineHeight: 18, flex: 1 },
   promoBox: { marginTop: 10, gap: 2 },

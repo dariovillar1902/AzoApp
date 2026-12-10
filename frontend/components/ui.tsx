@@ -21,8 +21,8 @@ export const colors = {
   margin: '#C92F36',
   marginTint: '#FBEAEA',
   highlight: '#FFE14D',
-  warn: '#7A5100',
-  warnBg: '#FFF1BF',
+  warn: '#8A3A0C',
+  warnBg: '#FCE4D3',
   error: '#A8232A',
   errorBg: '#FCE9E9',
 };

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { Badge, Card, colors, CONTENT_WIDTH, font, Header, MarginPct, MarginRow, Notice } from '../../components/ui';
 import { capPeriodKey, isActiveOn, isEligible, upcomingDays, type PlanDay } from '../../lib/benefits/eligibility';
 import type { PromoCategory, Promotion } from '../../lib/benefits/types';
@@ -8,6 +8,9 @@ import { dayLabel, merchantName, money, promoConditions, promoHeadline } from '.
 import { useSettings } from '../../lib/client/profile';
 import { cancelReminders, reminderMessage, remindPromoWeekly } from '../../lib/client/reminders';
 import { Ionicons } from '@expo/vector-icons';
+
+/** From this width the day chips wrap instead of scrolling sideways. */
+const WIDE_SCREEN = 700;
 
 const CATEGORIES: { id: PromoCategory | 'todas'; label: string }[] = [
   { id: 'todas', label: 'Todas' },
@@ -20,6 +23,7 @@ const CATEGORIES: { id: PromoCategory | 'todas'; label: string }[] = [
 export default function WeekScreen() {
   const { settings } = useSettings();
   const days = useMemo(() => upcomingDays(), []);
+  const wide = useWindowDimensions().width >= WIDE_SCREEN;
   const [dayIndex, setDayIndex] = useState(0);
   const [category, setCategory] = useState<PromoCategory | 'todas'>('todas');
   const [promotions, setPromotions] = useState<Promotion[] | null>(null);
@@ -54,7 +58,13 @@ export default function WeekScreen() {
           title="Esta semana"
           subtitle={`Tus promos día por día${updated ? ` · catálogo revisado el ${updated.split('-').reverse().join('/')}` : ''}`}
         >
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.days} accessibilityRole="tablist">
+          <ScrollView
+            horizontal={!wide}
+            showsHorizontalScrollIndicator={false}
+            style={styles.days}
+            contentContainerStyle={wide ? styles.daysWrap : undefined}
+            accessibilityRole="tablist"
+          >
             {days.map((d, i) => (
               <Pressable
                 key={d.date}
@@ -101,7 +111,7 @@ export default function WeekScreen() {
                   <ReminderBell promo={p} onMessage={setNotice} />
                 </View>
                 <Text style={styles.headline}>{promoHeadline(p).replace(/^\d+% · /, '')}</Text>
-                {p.payment ? <Text style={styles.detail}>{p.payment}</Text> : null}
+                {p.payment && p.payment !== promoHeadline(p).replace(/^\d+% · /, '') ? <Text style={styles.detail}>{p.payment}</Text> : null}
                 <Text style={styles.detail}>{promoConditions(p)}</Text>
                 {p.notes ? <Text style={styles.detail}>{p.notes}</Text> : null}
                 <CapMeter promo={p} day={days[dayIndex]} />
@@ -206,6 +216,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   body: { padding: 16, width: '100%', maxWidth: CONTENT_WIDTH, alignSelf: 'center' },
   days: { marginTop: 16 },
+  daysWrap: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 },
   dayPill: { paddingHorizontal: 14, minHeight: 40, justifyContent: 'center', borderRadius: 6, borderWidth: 1, borderColor: 'rgba(255,255,255,0.28)', marginRight: 8 },
   dayPillOn: { backgroundColor: colors.onInk, borderColor: colors.onInk },
   dayPillText: { ...font.medium, color: colors.onInkMuted, fontSize: 14, textTransform: 'capitalize' },

@@ -1,4 +1,4 @@
-import { View, Text, FlatList, ActivityIndicator, Image, Pressable, StatusBar, StyleSheet, Platform, Dimensions, TextInput } from 'react-native';
+import { View, Text, FlatList, ActivityIndicator, Image, Pressable, StatusBar, StyleSheet, TextInput, useWindowDimensions } from 'react-native';
 import { useEffect, useState, useMemo } from 'react';
 import { apiOrigin } from '../../lib/client/api';
 import { useRouter } from 'expo-router';
@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useSettings } from '../../lib/client/profile';
 import { colors, CONTENT_WIDTH, font, Header, MarginPct, MarginRow, pctSize } from '../../components/ui';
 
-const LIST_WIDTH = 1200;
+
 
 interface Discount {
   id: string;
@@ -23,9 +23,21 @@ interface Discount {
 const MINE = "Mis medios";
 const ALL = "Todos";
 
-const { width } = Dimensions.get('window');
-const isWeb = Platform.OS === 'web';
-const numColumns = isWeb ? (width > 1100 ? 3 : width > 700 ? 2 : 1) : 1;
+/** From this width the bank filters wrap instead of scrolling sideways. */
+const WIDE_SCREEN = 700;
+
+/** "35% en changomas" -> "En changomas" when the margin already shows the 35%. */
+function titleWithoutAmount(item: { title: string; amount: number | null; currency: string }): string {
+  if (item.amount == null || item.currency !== '%') return item.title;
+  const rest = item.title.replace(new RegExp(`^${item.amount}%\\s*`), '');
+  return rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : item.title;
+}
+
+/** Stores the title does not already name. */
+function extraStores(item: { title: string; stores: string[] | null }): string[] {
+  const title = item.title.toLowerCase();
+  return (item.stores ?? []).filter((s) => !title.includes(s.toLowerCase()));
+}
 
 export default function HomeScreen() {
   const [discounts, setDiscounts] = useState<Discount[]>([]);
@@ -38,6 +50,7 @@ export default function HomeScreen() {
   const [error, setError] = useState<string | null>(null);
   const [failed, setFailed] = useState<string[]>([]);
   const router = useRouter();
+  const wide = useWindowDimensions().width >= WIDE_SCREEN;
 
   useEffect(() => {
     fetchDiscounts();
@@ -85,7 +98,7 @@ export default function HomeScreen() {
 
   const renderItem = ({ item }: { item: Discount }) => (
     <Pressable
-      style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+      style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
       onPress={() => router.push(`/discount/${encodeURIComponent(item.id)}`)}
       accessibilityRole="link"
       accessibilityLabel={`${item.title}, ${item.bankName}`}
@@ -95,13 +108,11 @@ export default function HomeScreen() {
           {item.bankName}
         </Text>
         <Text style={styles.cardTitle} numberOfLines={2}>
-          {item.title}
+          {titleWithoutAmount(item)}
         </Text>
         <Text style={styles.categoryText} numberOfLines={1}>
-          {item.category}
-          {item.stores && item.stores.length > 0
-            ? ` · ${item.stores.slice(0, 3).join(' · ')}${item.stores.length > 3 ? ` +${item.stores.length - 3} más` : ''}`
-            : ''}
+          {[item.category, ...extraStores(item).slice(0, 3)].join(' · ')}
+          {extraStores(item).length > 3 ? ` +${extraStores(item).length - 3} más` : ''}
         </Text>
       </MarginRow>
     </Pressable>
@@ -119,7 +130,6 @@ export default function HomeScreen() {
 
       <Header
         title="Explorar"
-        width={LIST_WIDTH}
         subtitle="Beneficios de bancos y clubes"
         right={
           <Pressable
@@ -154,9 +164,10 @@ export default function HomeScreen() {
       <View style={styles.filterContainer}>
         <FlatList
           data={banks}
-          horizontal
+          horizontal={!wide}
+          key={wide ? 'wrap' : 'scroll'}
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.filterListContent}
+          contentContainerStyle={[styles.filterListContent, wide && styles.filterWrap]}
           renderItem={({ item }) => (
             <Pressable
               onPress={() => setSelectedBank(item)}
@@ -182,9 +193,7 @@ export default function HomeScreen() {
           renderItem={renderItem}
           keyExtractor={(item) => item.id}
           style={styles.list}
-          contentContainerStyle={styles.listContent}
-          numColumns={numColumns}
-          key={numColumns} // Force re-render on layout change
+          contentContainerStyle={[styles.listContent, filteredDiscounts.length > 0 && styles.sheet]}
           ListEmptyComponent={
             <View style={styles.centerContainer}>
               <Text style={styles.emptyText}>{error ?? 'No se encontraron descuentos'}</Text>
@@ -237,8 +246,9 @@ const styles = StyleSheet.create({
   },
   searchIcon: { marginRight: 8 },
   searchInput: { ...font.regular, flex: 1, color: colors.text, paddingVertical: 10, fontSize: 15 },
-  filterContainer: { paddingVertical: 12, width: '100%', maxWidth: LIST_WIDTH, alignSelf: 'center' },
+  filterContainer: { paddingVertical: 12, width: '100%', maxWidth: CONTENT_WIDTH, alignSelf: 'center' },
   filterListContent: { paddingHorizontal: 16, gap: 8 },
+  filterWrap: { flexDirection: 'row', flexWrap: 'wrap' },
   filterPill: {
     paddingHorizontal: 14,
     minHeight: 36,
@@ -251,19 +261,11 @@ const styles = StyleSheet.create({
   filterPillSelected: { backgroundColor: colors.ink, borderColor: colors.ink },
   filterText: { ...font.medium, color: colors.text, fontSize: 14 },
   filterTextSelected: { color: colors.onInk },
-  list: { width: '100%', maxWidth: LIST_WIDTH, alignSelf: 'center' },
-  listContent: { paddingBottom: 100, paddingHorizontal: 12 },
-  card: {
-    flex: 1,
-    backgroundColor: colors.card,
-    borderRadius: 6,
-    borderWidth: 1,
-    borderColor: colors.line,
-    padding: 14,
-    marginBottom: 12,
-    marginHorizontal: 4,
-  },
-  cardPressed: { borderColor: colors.ink, backgroundColor: '#FAFBFE' },
+  list: { width: '100%', maxWidth: CONTENT_WIDTH, alignSelf: 'center' },
+  listContent: { marginHorizontal: 16, marginBottom: 100 },
+  sheet: { backgroundColor: colors.card, borderRadius: 6, borderWidth: 1, borderColor: colors.line, overflow: 'hidden' },
+  row: { paddingHorizontal: 14, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: colors.line },
+  rowPressed: { backgroundColor: colors.inkTint },
   figure: { gap: 6 },
   thumb: { width: 56, height: 56, borderRadius: 4, backgroundColor: colors.bg },
   amountText: { ...font.bold, ...font.figures, color: colors.ink },
