@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T15:18:04+00:00",
+  "title": "Design System: AzoApp",
+  "extensions": {
+    "colorMeta": {
+      "birome-ink": {
+        "role": "primary",
+        "displayName": "Birome Ink",
+        "canonical": "#1F2F8F",
+        "oklch": "oklch(36.2% 0.158 269.1)",
+        "tonalRamp": [
+          "#080B14",
+          "#172246",
+          "#293B80",
+          "#3E57BA",
+          "#5C7AE0",
+          "#87A1EF",
+          "#B7C8F7",
+          "#E9EEFD"
+        ]
+      },
+      "birome-ink-pressed": {
+        "role": "primary",
+        "displayName": "Birome Ink Pressed",
+        "canonical": "#16226B",
+        "oklch": "oklch(29.7% 0.127 269.5)",
+        "tonalRamp": [
+          "#080B12",
+          "#1A2340",
+          "#2E3E74",
+          "#455BA9",
+          "#647DCE",
+          "#8DA3E1",
+          "#BAC8EE",
+          "#EAEEFA"
+        ]
+      },
+      "ink-tint": {
+        "role": "primary",
+        "displayName": "Ink Tint",
+        "canonical": "#E8EBF7",
+        "oklch": "oklch(94.1% 0.016 274.8)",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242529",
+          "#404249",
+          "#5E616B",
+          "#7F828C",
+          "#A2A5AD",
+          "#C7C9CE",
+          "#EEEEF0"
+        ]
+      },
+      "ink-tint-pressed": {
+        "role": "primary",
+        "displayName": "Ink Tint Pressed",
+        "canonical": "#D7DCF0",
+        "oklch": "oklch(89.7% 0.028 274.6)",
+        "tonalRamp": [
+          "#0B0B0D",
+          "#23252B",
+          "#3E414D",
+          "#5C6071",
+          "#7D8194",
+          "#A1A4B2",
+          "#C6C9D1",
+          "#EEEEF1"
+        ]
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "On Ink",
+        "canonical": "#FFFFFF",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "on-ink-muted": {
+        "role": "neutral",
+        "displayName": "On Ink Muted",
+        "canonical": "#C8CEEE",
+        "oklch": "oklch(85.7% 0.045 277.0)",
+        "tonalRamp": [
+          "#0A0B0E",
+          "#22242F",
+          "#3D4154",
+          "#5A5F7B",
+          "#7B809E",
+          "#9FA4BA",
+          "#C6C8D6",
+          "#EDEEF3"
+        ]
+      },
+      "margin-red": {
+        "role": "secondary",
+        "displayName": "Margin Red",
+        "canonical": "#C92F36",
+        "oklch": "oklch(55.1% 0.190 24.0)",
+        "tonalRamp": [
+          "#140706",
+          "#450F10",
+          "#7C0F18",
+          "#B41325",
+          "#DD4446",
+          "#F17E79",
+          "#FBB4AF",
+          "#FEE9E7"
+        ]
+      },
+      "resaltador": {
+        "role": "tertiary",
+        "displayName": "Resaltador",
+        "canonical": "#FFE14D",
+        "oklch": "oklch(90.9% 0.163 97.5)",
+        "tonalRamp": [
+          "#0E0B03",
+          "#2D2500",
+          "#4E4200",
+          "#70610F",
+          "#968217",
+          "#BAA541",
+          "#D6CA95",
+          "#F2EFDF"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#1E2128",
+        "oklch": "oklch(24.8% 0.014 267.0)",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242528",
+          "#3F4248",
+          "#5E6169",
+          "#7E828B",
+          "#A2A5AC",
+          "#C7C9CD",
+          "#EEEEF0"
+        ]
+      },
+      "graphite-muted": {
+        "role": "neutral",
+        "displayName": "Graphite Muted",
+        "canonical": "#525A68",
+        "oklch": "oklch(46.6% 0.025 261.7)",
+        "tonalRamp": [
+          "#0A0B0D",
+          "#22252A",
+          "#3D424C",
+          "#596270",
+          "#7A8392",
+          "#9FA5B1",
+          "#C5C9D0",
+          "#EDEEF1"
+        ]
+      },
+      "graphite-faint": {
+        "role": "neutral",
+        "displayName": "Graphite Faint",
+        "canonical": "#6A7180",
+        "oklch": "oklch(54.8% 0.025 265.6)",
+        "tonalRamp": [
+          "#0A0B0D",
+          "#22252B",
+          "#3D424C",
+          "#5A6170",
+          "#7B8292",
+          "#9FA5B1",
+          "#C6C9D0",
+          "#EDEEF1"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#D8DDEA",
+        "oklch": "oklch(89.8% 0.019 269.1)",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#232529",
+          "#3F424A",
+          "#5D616C",
+          "#7E828E",
+          "#A1A5AE",
+          "#C7C9CF",
+          "#EEEEF0"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Page",
+        "canonical": "#F2F4F9",
+        "oklch": "oklch(96.7% 0.007 268.5)",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242527",
+          "#414245",
+          "#5F6165",
+          "#808287",
+          "#A3A5A8",
+          "#C8C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#FFFFFF",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "verify-rust": {
+        "role": "neutral",
+        "displayName": "Verify Rust",
+        "canonical": "#8A3A0C",
+        "oklch": "oklch(45.1% 0.122 44.9)",
+        "tonalRamp": [
+          "#110906",
+          "#3A1C0D",
+          "#683013",
+          "#98461C",
+          "#BD6840",
+          "#D59375",
+          "#E8BFAD",
+          "#F9EBE6"
+        ]
+      },
+      "verify-rust-bg": {
+        "role": "neutral",
+        "displayName": "Verify Rust Wash",
+        "canonical": "#FCE4D3",
+        "oklch": "oklch(93.4% 0.035 57.6)",
+        "tonalRamp": [
+          "#0D0B09",
+          "#2B231E",
+          "#4D3F35",
+          "#715D4E",
+          "#937E6E",
+          "#B2A196",
+          "#D1C7C0",
+          "#F1EEEB"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Error Red",
+        "canonical": "#A8232A",
+        "oklch": "oklch(48.0% 0.168 24.0)",
+        "tonalRamp": [
+          "#140707",
+          "#421312",
+          "#771C1E",
+          "#AC282E",
+          "#D44F4E",
+          "#E9847E",
+          "#F6B7B2",
+          "#FDE9E7"
+        ]
+      },
+      "error-bg": {
+        "role": "neutral",
+        "displayName": "Error Wash",
+        "canonical": "#FCE9E9",
+        "oklch": "oklch(94.9% 0.021 17.5)",
+        "tonalRamp": [
+          "#0C0B0B",
+          "#292323",
+          "#4A3F3F",
+          "#6D5D5D",
+          "#8E7E7E",
+          "#AFA1A1",
+          "#CFC7C7",
+          "#F0EEEE"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Header-band screen titles; discount detail title runs 26/32."
+      },
+      "total": {
+        "displayName": "Ledger Total",
+        "purpose": "The plan total, birome ink, closed by a double rule."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Store names and stop amounts in margin entries."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section titles, summary label, promo merchants."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "List lines, settings rows, inputs."
+      },
+      "detail": {
+        "displayName": "Detail",
+        "purpose": "Conditions, branches, product names, hints."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Badges and tab labels."
+      },
+      "discount-ramp": {
+        "displayName": "Discount Ramp",
+        "purpose": "Margin discount figures: 20px (<15%), 25px (15-29%), 30px (30%+), weight 800, tabular, -0.5px; % suffix 600/14px."
+      }
+    },
+    "fontPlatforms": {
+      "web": "Encode Sans, self-hosted variable woff2 (latin + latin-ext), weights 100-900, font-display swap, latin subset preloaded.",
+      "native": "System face (fontFamily undefined on iOS/Android); weights 400/600/800 apply."
+    },
+    "shadows": [],
+    "overlays": [
+      {
+        "name": "modal-scrim",
+        "value": "rgba(22,34,107,0.45)",
+        "purpose": "Birome-tinted scrim behind the alternatives bottom sheet."
+      }
+    ],
+    "browserSurface": [
+      {
+        "name": "selection",
+        "value": "background #FFE14D; color #1E2128",
+        "purpose": "Web text selection."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid #1F2F8F; outline-offset: 2px",
+        "purpose": "All :focus-visible on web."
+      },
+      {
+        "name": "caret",
+        "value": "#1F2F8F",
+        "purpose": "Inputs and textareas."
+      },
+      {
+        "name": "scrollbar",
+        "value": "thin, #C3C9DA on transparent",
+        "purpose": "Web scrollbars."
+      },
+      {
+        "name": "theme-color",
+        "value": "#1F2F8F",
+        "purpose": "Browser chrome tint."
+      }
+    ],
+    "motion": [
+      {
+        "name": "reduced-motion",
+        "value": "transition/animation duration 0s under prefers-reduced-motion",
+        "purpose": "No authored motion; pressed states are instant tone swaps."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "content-column",
+        "value": "760px"
+      },
+      {
+        "name": "modal-sheet",
+        "value": "640px"
+      }
+    ],
+    "provenance": {
+      "fonts": [
+        {
+          "file": "frontend/public/fonts/encode-sans-latin.woff2",
+          "family": "Encode Sans",
+          "author": "Impallari Type",
+          "license": "SIL Open Font License 1.1",
+          "source": "Google Fonts (downloaded, self-hosted)"
+        },
+        {
+          "file": "frontend/public/fonts/encode-sans-latin-ext.woff2",
+          "family": "Encode Sans",
+          "author": "Impallari Type",
+          "license": "SIL Open Font License 1.1",
+          "source": "Google Fonts (downloaded, self-hosted)"
+        }
+      ],
+      "rasters": [
+        {
+          "path": "frontend/docs/revamp/after/*.png, *.jpg",
+          "origin": "Screenshots of this build captured during the revamp; documentation only, not shipped in the app bundle."
+        },
+        {
+          "path": "remote imageUrl (Explorar thumbnails, discount detail image)",
+          "origin": "Third-party images supplied by bank/merchant benefit data at runtime; not authored or bundled by this design system."
+        }
+      ],
+      "icons": "Ionicons via @expo/vector-icons (MIT); outline at rest, filled for the active tab."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one committed action per screen (Planificar, Leer comprobantes).",
+      "html": "<button class=\"ds-btn-primary\">Planificar</button>",
+      "css": ".ds-btn-primary { font-family: \"Encode Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; font-weight: 800; font-size: 15px; color: #FFFFFF; background: #1F2F8F; height: 44px; min-width: 120px; padding: 0 24px; border: none; border-radius: 6px; cursor: pointer; } .ds-btn-primary:hover { background: #16226B; } .ds-btn-primary:active { background: #16226B; } .ds-btn-primary:focus-visible { outline: 2px solid #1F2F8F; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.45; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ink-tint action with a leading icon (Compartir, Cerca mio).",
+      "html": "<button class=\"ds-btn-secondary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/></svg>Cerca mío</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 6px; font-family: \"Encode Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; font-weight: 600; font-size: 14px; color: #1F2F8F; background: #E8EBF7; min-height: 40px; padding: 0 12px; border: none; border-radius: 6px; cursor: pointer; } .ds-btn-secondary:hover, .ds-btn-secondary:active { background: #D7DCF0; } .ds-btn-secondary:focus-visible { outline: 2px solid #1F2F8F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Medio and day filters; selected inverts to birome ink.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-on\">Mis medios</button><button class=\"ds-chip\">Todos</button><button class=\"ds-chip\">Banco Nación + MODO</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { font-family: \"Encode Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; font-weight: 600; font-size: 14px; color: #1E2128; background: #FFFFFF; min-height: 36px; padding: 0 14px; border: 1px solid #D8DDEA; border-radius: 6px; cursor: pointer; } .ds-chip:hover { background: #E8EBF7; } .ds-chip:focus-visible { outline: 2px solid #1F2F8F; outline-offset: 2px; } .ds-chip-on, .ds-chip-on:hover { background: #1F2F8F; border-color: #1F2F8F; color: #FFFFFF; }"
+    },
+    {
+      "name": "Badges",
+      "kind": "chip",
+      "refersTo": "badge-brand",
+      "description": "Status stamps: brand (ink tint) for promos and Comprado, warn for Verificar, neutral for Confirmada.",
+      "html": "<div class=\"ds-badges\"><span class=\"ds-badge ds-badge-brand\">−$4.545 · 25% · Banco Ciudad</span><span class=\"ds-badge ds-badge-brand\">Comprado</span><span class=\"ds-badge ds-badge-warn\">Verificar</span><span class=\"ds-badge ds-badge-neutral\">Confirmada</span></div>",
+      "css": ".ds-badges { display: flex; flex-wrap: wrap; gap: 8px; } .ds-badge { font-family: \"Encode Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; font-weight: 600; font-size: 12px; line-height: 16px; padding: 2px 7px; border-radius: 4px; border: 1px solid transparent; font-variant-numeric: tabular-nums; } .ds-badge-brand { background: #E8EBF7; color: #1F2F8F; } .ds-badge-warn { background: #FCE4D3; color: #8A3A0C; } .ds-badge-neutral { background: #F2F4F9; color: #525A68; border-color: #D8DDEA; }"
+    },
+    {
+      "name": "List Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "The shopping-list textarea with its label above.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Lo que necesitás, uno por línea</span><textarea class=\"ds-field-input\" rows=\"4\" placeholder=\"leche, yerba, …\"></textarea></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: \"Encode Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; } .ds-field-label { font-weight: 600; font-size: 13px; color: #525A68; } .ds-field-input { font-family: inherit; font-size: 16px; line-height: 24px; color: #1E2128; background: #FFFFFF; border: 1px solid #D8DDEA; border-radius: 4px; padding: 10px; caret-color: #1F2F8F; resize: vertical; } .ds-field-input::placeholder { color: #6A7180; } .ds-field-input:focus-visible { outline: 2px solid #1F2F8F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Header Band",
+      "kind": "nav",
+      "refersTo": "header-band",
+      "description": "Full-bleed birome-ink band, flat bottom edge, title plus one line of context.",
+      "html": "<header class=\"ds-band\"><h1 class=\"ds-band-title\">Mi lista</h1><p class=\"ds-band-sub\">Dónde y cuándo comprar con tus 9 bancos, tarjetas y billeteras</p></header>",
+      "css": ".ds-band { background: #1F2F8F; padding: 28px 16px 20px; font-family: \"Encode Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; } .ds-band-title { margin: 0; font-weight: 800; font-size: 28px; line-height: 34px; letter-spacing: -0.4px; color: #FFFFFF; } .ds-band-sub { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: #C8CEEE; }"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "description": "Bottom tabs; the active tab carries a 2px birome-ink top rule over its icon.",
+      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab ds-tab-on\" href=\"#\"><span class=\"ds-tab-mark\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6.2\"/><circle cx=\"9\" cy=\"19\" r=\"1.6\"/><circle cx=\"17\" cy=\"19\" r=\"1.6\"/></svg></span>Mi lista</a><a class=\"ds-tab\" href=\"#\"><span class=\"ds-tab-mark\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg></span>Semana</a></nav>",
+      "css": ".ds-tabs { display: flex; background: #FFFFFF; border-top: 1px solid #D8DDEA; height: 66px; font-family: \"Encode Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; } .ds-tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-bottom: 10px; font-weight: 600; font-size: 12px; line-height: 16px; color: #6A7180; text-decoration: none; } .ds-tab-mark { width: 46px; display: flex; justify-content: center; padding-top: 4px; border-top: 2px solid transparent; } .ds-tab-on { color: #1F2F8F; } .ds-tab-on .ds-tab-mark { border-top-color: #1F2F8F; } .ds-tab:hover { color: #1F2F8F; } .ds-tab:focus-visible { outline: 2px solid #1F2F8F; outline-offset: -2px; }"
+    },
+    {
+      "name": "Margin Entry",
+      "kind": "card",
+      "refersTo": "card-sheet",
+      "description": "Signature notebook entry: day in the margin, red margin rule, store and double-ruled total in the body.",
+      "html": "<article class=\"ds-entry\"><div class=\"ds-entry-margin\"><b>lunes</b><span>14/12</span></div><div class=\"ds-entry-rule\"></div><div class=\"ds-entry-body\"><div class=\"ds-entry-head\"><h3>Coto</h3><span class=\"ds-total\">$13.635</span></div><span class=\"ds-entry-badge\">−$4.545 · 25% · Banco Ciudad + Visa</span></div></article>",
+      "css": ".ds-entry { display: flex; align-items: stretch; background: #FFFFFF; border: 1px solid #D8DDEA; border-radius: 6px; padding: 16px; font-family: \"Encode Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; } .ds-entry-margin { width: 72px; padding-right: 10px; display: flex; flex-direction: column; color: #1F2F8F; } .ds-entry-margin b { font-weight: 800; font-size: 15px; line-height: 19px; } .ds-entry-margin span { font-weight: 600; font-size: 13px; line-height: 17px; font-variant-numeric: tabular-nums; } .ds-entry-rule { width: 2px; background: #C92F36; opacity: 0.85; } .ds-entry-body { flex: 1; min-width: 0; padding-left: 12px; } .ds-entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; } .ds-entry-head h3 { margin: 0 0 2px; font-weight: 800; font-size: 18px; line-height: 23px; color: #1E2128; } .ds-total { font-weight: 800; font-size: 20px; color: #1E2128; font-variant-numeric: tabular-nums; padding-bottom: 6px; border-bottom: 4.5px double #1E2128; } .ds-entry-badge { display: inline-block; margin-top: 10px; font-weight: 600; font-size: 12px; line-height: 16px; padding: 2px 7px; border-radius: 4px; background: #E8EBF7; color: #1F2F8F; }"
+    },
+    {
+      "name": "Plan Summary",
+      "kind": "custom",
+      "refersTo": "card-sheet",
+      "description": "The total sheet: 1.5px ink border, 32px ink total with double rule, savings figure on the one resaltador stroke.",
+      "html": "<section class=\"ds-summary\"><div class=\"ds-summary-head\"><div><h3>Total estimado</h3><p>2 paradas</p></div><span class=\"ds-summary-total\">$19.550</span></div><p class=\"ds-savings\">Ahorrás <mark>$7.730</mark> con tus promos</p></section>",
+      "css": ".ds-summary { background: #FFFFFF; border: 1.5px solid #1F2F8F; border-radius: 6px; padding: 18px; font-family: \"Encode Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; } .ds-summary-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; } .ds-summary-head h3 { margin: 0; font-weight: 800; font-size: 17px; color: #1E2128; } .ds-summary-head p { margin: 2px 0 0; font-size: 14px; color: #525A68; } .ds-summary-total { font-weight: 800; font-size: 32px; color: #1F2F8F; font-variant-numeric: tabular-nums; padding-bottom: 6px; border-bottom: 4.5px double #1F2F8F; } .ds-savings { margin: 10px 0 0; font-weight: 800; font-size: 16px; color: #C92F36; font-variant-numeric: tabular-nums; } .ds-savings mark { background: #FFE14D; color: #C92F36; padding: 0 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Libreta de Almacén",
+    "overview": "AzoApp is the corner store's ruled notebook, written in birome. Every entry reads the way a shopkeeper's page does: the margin says *when*, the body says *what and with which card*, and a right-hand money column says *how much*. The shell is birome-blue ink on a cool white page; a red margin rule divides the \"when\" from the \"what\"; a single stroke of resaltador yellow sits behind the one figure worth reading first.\n\nThe system is flat and ruled rather than layered. Sheets are white rectangles with barely softened corners and 1px rules; depth comes from the ink band and the page tone, never from shadows. Density is moderate and legibility-first: the audience includes older shoppers, so body sizes stay at 15px, every amount uses tabular figures, and nothing is labelled twice.\n\nThe world explicitly refuses the category default of slate-navy headers, rounded white cards with drop shadows and green \"% OFF\" pills.",
+    "keyCharacteristics": [
+      "Birome-blue header band with a flat bottom edge on every screen; the same ink marks the active tab and the primary action.",
+      "The red margin rule: a 2px vertical divider inside an entry, between the margin column and the body.",
+      "Right-aligned tabular money column; totals closed by a double rule.",
+      "Discount figures on a fixed three-step magnitude ramp (20 / 25 / 30px).",
+      "One sans family (Encode Sans on web, system face on native) in three weights.",
+      "Flat sheets, 6px corners, 1px rules, no shadows."
+    ],
+    "rules": [
+      {
+        "name": "The One Highlight Rule",
+        "body": "Resaltador yellow appears behind exactly one figure per screen: the plan's savings amount. Promo chips, badges and totals never wear it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Is For The Margin Rule",
+        "body": "Margin red marks the margin rule and money saved. It is never a button, a badge fill, a card edge or an error colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Money Rule",
+        "body": "Every amount, percentage and date figure uses tabular numerals so columns of money line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Said-Once Rule",
+        "body": "No small-caps kickers or eyebrows above titles. The header band carries a title and at most one line of context.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled-Not-Raised Rule",
+        "body": "Separate with a 1px rule or a tone step, never a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** open every screen with the full-bleed birome-ink header band, flat bottom edge, content aligned to the 760px column.",
+      "**Do** lay promo and stop entries out as margin entries: when in the margin, a 2px margin-red rule, what in the body, amount right-aligned.",
+      "**Do** set every amount in tabular figures and close totals with the double rule.",
+      "**Do** size discount figures from the fixed ramp (20 / 25 / 30px at <15%, 15–29%, 30%+).",
+      "**Do** use ink-tint \"brand\" badges for promo chips and status stamps; verify-rust on its tint for \"Verificar\".",
+      "**Do** present long lists as ruled rows inside one white sheet.",
+      "**Do** keep touch targets at 44px minimum."
+    ],
+    "donts": [
+      "**Don't** put resaltador yellow behind anything except the plan's savings figure.",
+      "**Don't** use the red margin rule as a card's left edge stripe; it is an interior column divider.",
+      "**Don't** add drop shadows, elevation or glow to sheets, buttons or the header.",
+      "**Don't** add eyebrows, kickers or small-caps labels above titles.",
+      "**Don't** use green \"% OFF\" pills, slate-navy headers or rounded shadowed cards; that is the category default this world refuses.",
+      "**Don't** carry state by hue alone; cap meters and checked items change form (fill, strike-through).",
+      "**Don't** use margin red for errors or buttons; errors use the error pair."
+    ]
+  }
+}

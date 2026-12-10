@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ActivityIndicator, Platform, Pressable, ScrollView, Share, StatusBar, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { BACKUP_KEYS, decodeBackup, encodeBackup } from '../../lib/client/backup';
-import { Card, colors, Header, SectionTitle } from '../../components/ui';
+import { Card, colors, CONTENT_WIDTH, font, Header, SectionTitle } from '../../components/ui';
 import { SOURCES } from '../../lib/benefits/sources';
 import { isEligible, upcomingDays } from '../../lib/benefits/eligibility';
 import type { Promotion } from '../../lib/benefits/types';
@@ -22,11 +22,18 @@ function toggle<T>(list: T[], value: T, on: boolean): T[] {
   return on ? [...new Set([...list, value])] : list.filter((v) => v !== value);
 }
 
-function ToggleRow({ label, value, onChange }: { label: string; value: boolean; onChange: (v: boolean) => void }) {
+function ToggleRow({ label, value, onChange, last }: { label: string; value: boolean; onChange: (v: boolean) => void; last?: boolean }) {
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, !last && styles.rowRule]}>
       <Text style={styles.label}>{label}</Text>
-      <Switch value={value} onValueChange={onChange} />
+      <Switch
+        value={value}
+        onValueChange={onChange}
+        trackColor={{ true: colors.ink, false: colors.line }}
+        thumbColor={colors.card}
+        {...(Platform.OS === 'web' ? { activeThumbColor: colors.card } : {})}
+        accessibilityLabel={label}
+      />
     </View>
   );
 }
@@ -40,19 +47,19 @@ export default function ProfileScreen() {
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
       <ScrollView contentContainerStyle={{ paddingBottom: 60 }}>
-        <Header eyebrow="Configuración" title="Mis medios" subtitle="Solo se usan promos de lo que tenés activado" />
+        <Header title="Mis medios" subtitle="Solo se usan promos de lo que tenés activado" />
         <View style={styles.body}>
           <SectionTitle>Bancos, tarjetas y billeteras</SectionTitle>
-          <Card>
-            {mine.map((s) => (
-              <ToggleRow key={s.id} label={s.name} value={settings.sources.includes(s.id)} onChange={(on) => update({ sources: toggle(settings.sources, s.id, on) })} />
+          <Card style={styles.list}>
+            {mine.map((s, i) => (
+              <ToggleRow key={s.id} last={i === mine.length - 1} label={s.name} value={settings.sources.includes(s.id)} onChange={(on) => update({ sources: toggle(settings.sources, s.id, on) })} />
             ))}
           </Card>
 
           <SectionTitle>Otros</SectionTitle>
-          <Card>
-            {others.map((s) => (
-              <ToggleRow key={s.id} label={s.name} value={settings.sources.includes(s.id)} onChange={(on) => update({ sources: toggle(settings.sources, s.id, on) })} />
+          <Card style={styles.list}>
+            {others.map((s, i) => (
+              <ToggleRow key={s.id} last={i === others.length - 1} label={s.name} value={settings.sources.includes(s.id)} onChange={(on) => update({ sources: toggle(settings.sources, s.id, on) })} />
             ))}
           </Card>
 
@@ -63,17 +70,18 @@ export default function ProfileScreen() {
           <BackupCard />
 
           <SectionTitle>Segmentos</SectionTitle>
-          <Card>
-            {AUDIENCES.map((a) => (
-              <ToggleRow key={a.id} label={a.label} value={settings.audiences.includes(a.id)} onChange={(on) => update({ audiences: toggle(settings.audiences, a.id, on) })} />
+          <Card style={styles.list}>
+            {AUDIENCES.map((a, i) => (
+              <ToggleRow key={a.id} last={i === AUDIENCES.length - 1} label={a.label} value={settings.audiences.includes(a.id)} onChange={(on) => update({ audiences: toggle(settings.audiences, a.id, on) })} />
             ))}
           </Card>
 
           <SectionTitle>Cadenas donde comparar precios</SectionTitle>
-          <Card>
-            {STORE_IDS.map((id) => (
+          <Card style={styles.list}>
+            {STORE_IDS.map((id, i) => (
               <ToggleRow
                 key={id}
+                last={i === STORE_IDS.length - 1}
                 label={`${STORES[id].name} (${{ super: 'súper', farmacia: 'farmacia', online: 'online, con envío' }[STORES[id].kind]})`}
                 value={settings.stores.includes(id)}
                 onChange={(on) => update({ stores: toggle(settings.stores, id, on) })}
@@ -126,9 +134,15 @@ function ReceiptImport() {
         placeholder="Te devolvimos $2.500 por tu compra en Farmacity el 21/10/2026"
         placeholderTextColor={colors.faint}
         textAlignVertical="top"
+        accessibilityLabel="Avisos de reintegro"
       />
-      <Pressable onPress={read} disabled={busy || !text.trim()} style={[styles.button, !text.trim() && { opacity: 0.4 }]}>
-        {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>Leer comprobantes</Text>}
+      <Pressable
+        onPress={read}
+        disabled={busy || !text.trim()}
+        accessibilityRole="button"
+        style={({ pressed }) => [styles.button, pressed && styles.buttonPressed, !text.trim() && styles.buttonDisabled]}
+      >
+        {busy ? <ActivityIndicator color={colors.onInk} /> : <Text style={styles.buttonText}>Leer comprobantes</Text>}
       </Pressable>
       {applied?.length === 0 ? <Text style={styles.help}>No encontré montos de reintegro en el texto.</Text> : null}
       {applied?.map(({ receipt, promotion }, i) => (
@@ -181,25 +195,37 @@ function BackupCard() {
   return (
     <Card>
       <Text style={styles.help}>Exportá tus datos para pasarlos a otro celular o a la web, o pegá acá un respaldo para restaurarlo.</Text>
-      <Pressable onPress={exportData} style={styles.button}>
+      <Pressable onPress={exportData} accessibilityRole="button" style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}>
         <Text style={styles.buttonText}>Exportar respaldo</Text>
       </Pressable>
-      <TextInput style={styles.receiptInput} multiline value={text} onChangeText={setText} placeholder="AZOAPP1:…" placeholderTextColor={colors.faint} />
-      <Pressable onPress={importData} disabled={!text.trim()} style={[styles.button, !text.trim() && { opacity: 0.4 }]}>
-        <Text style={styles.buttonText}>Restaurar</Text>
+      <TextInput style={styles.receiptInput} multiline value={text} onChangeText={setText} placeholder="AZOAPP1:…" placeholderTextColor={colors.faint} accessibilityLabel="Respaldo para restaurar" autoCapitalize="none" autoCorrect={false} />
+      <Pressable
+        onPress={importData}
+        disabled={!text.trim()}
+        accessibilityRole="button"
+        style={({ pressed }) => [styles.secondary, pressed && styles.secondaryPressed, !text.trim() && styles.buttonDisabled]}
+      >
+        <Text style={styles.secondaryText}>Restaurar</Text>
       </Pressable>
-      {message ? <Text style={styles.help}>{message}</Text> : null}
+      {message ? <Text style={styles.help} accessibilityLiveRegion="polite">{message}</Text> : null}
     </Card>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
-  body: { padding: 16 },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 6 },
-  label: { color: colors.text, fontSize: 15, fontWeight: '500', flex: 1 },
-  help: { color: colors.muted, fontSize: 13, lineHeight: 18, marginTop: 6 },
-  receiptInput: { minHeight: 90, borderWidth: 1, borderColor: colors.line, borderRadius: 10, padding: 10, marginTop: 10, color: colors.text, fontSize: 14 },
-  button: { backgroundColor: colors.brand, borderRadius: 10, paddingVertical: 10, alignItems: 'center', marginTop: 10 },
-  buttonText: { color: '#fff', fontWeight: '700' },
+  body: { padding: 16, width: '100%', maxWidth: CONTENT_WIDTH, alignSelf: 'center' },
+  list: { paddingVertical: 4 },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 48, paddingVertical: 6 },
+  rowRule: { borderBottomWidth: 1, borderBottomColor: colors.line },
+  label: { ...font.regular, color: colors.text, fontSize: 15, flex: 1 },
+  help: { ...font.regular, color: colors.muted, fontSize: 14, lineHeight: 20, marginTop: 6 },
+  receiptInput: { ...font.regular, minHeight: 90, borderWidth: 1, borderColor: colors.line, borderRadius: 4, padding: 10, marginTop: 10, color: colors.text, fontSize: 15 },
+  button: { backgroundColor: colors.ink, borderRadius: 6, minHeight: 44, justifyContent: 'center', alignItems: 'center', marginTop: 10 },
+  buttonPressed: { backgroundColor: colors.inkPressed },
+  buttonDisabled: { opacity: 0.45 },
+  buttonText: { ...font.bold, color: colors.onInk, fontSize: 15 },
+  secondary: { backgroundColor: colors.inkTint, borderRadius: 6, minHeight: 44, justifyContent: 'center', alignItems: 'center', marginTop: 10 },
+  secondaryPressed: { backgroundColor: '#D7DCF0' },
+  secondaryText: { ...font.bold, color: colors.ink, fontSize: 15 },
 });

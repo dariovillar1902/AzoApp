@@ -1,9 +1,9 @@
-import { View, Text, Image, ScrollView, ActivityIndicator, Linking, Pressable, StatusBar, StyleSheet, Dimensions } from 'react-native';
+import { View, Text, Image, ScrollView, ActivityIndicator, Linking, Pressable, StatusBar, StyleSheet, Platform } from 'react-native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { apiOrigin } from '../../lib/client/api';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
+import { colors, CONTENT_WIDTH, font, MarginPct, MarginRow } from '../../components/ui';
 
 interface Discount {
   id: string;
@@ -19,8 +19,6 @@ interface Discount {
   expirationDate: string | null;
   stores: string[] | null;
 }
-
-const { width } = Dimensions.get('window');
 
 export default function DiscountDetail() {
   const { id } = useLocalSearchParams();
@@ -51,7 +49,7 @@ export default function DiscountDetail() {
   if (loading) {
     return (
       <View style={styles.centerContainer}>
-        <ActivityIndicator size="large" color="#3b82f6" />
+        <ActivityIndicator size="large" color={colors.ink} />
       </View>
     );
   }
@@ -59,359 +57,164 @@ export default function DiscountDetail() {
   if (!discount) {
     return (
       <View style={styles.centerContainer}>
-        <Text style={styles.errorText}>Discount not found</Text>
+        <Text style={styles.errorText}>No encontramos este beneficio.</Text>
+        <Pressable onPress={() => router.back()} accessibilityRole="button" style={styles.textButton}>
+          <Text style={styles.textButtonLabel}>Volver</Text>
+        </Pressable>
       </View>
     );
   }
 
   return (
     <View style={styles.container}>
-        <Stack.Screen options={{ headerShown: false }} />
-        <StatusBar barStyle="light-content" />
+      <Stack.Screen options={{ headerShown: false }} />
+      <StatusBar barStyle="light-content" />
 
-        <ScrollView style={styles.scrollView} contentContainerStyle={{ paddingBottom: 100 }}>
-            {/* Header Image Area */}
-            <View style={styles.imageContainer}>
-                {discount.imageUrl ? (
-                    <Image source={{ uri: discount.imageUrl }} style={styles.heroImage} resizeMode="cover" />
-                ) : (
-                    <View style={[styles.heroImage, styles.imagePlaceholder]}>
-                         <Text style={styles.placeholderText}>No Image Available</Text>
-                    </View>
-                )}
-                
-                {/* Gradient Overlay */}
-                <LinearGradient
-                    colors={['transparent', 'rgba(15, 23, 42, 0.9)']}
-                    style={styles.gradient}
-                />
-
-                {/* Back Button */}
-                <Pressable 
-                    onPress={() => router.back()} 
-                    style={({ pressed }) => [styles.backButton, pressed && styles.backButtonPressed]}
-                >
-                    <Ionicons name="arrow-back" size={24} color="white" />
-                </Pressable>
-            </View>
-
-            {/* Content Container (Floating effect) */}
-            <View style={styles.contentCard}>
-                
-                {/* Meta Badge */}
-                <View style={styles.metaContainer}>
-                    <View style={styles.bankBadge}>
-                        <Text style={styles.bankBadgeText}>{discount.bankName}</Text>
-                    </View>
-                    <View style={styles.categoryBadge}>
-                        <Text style={styles.categoryBadgeText}>{discount.category}</Text>
-                    </View>
-                </View>
-
-                {/* Title */}
-                <Text style={styles.title}>{discount.title}</Text>
-
-                {/* Discount Highlight */}
-                {discount.amount != null ? (
-                    <View style={styles.amountContainer}>
-                        <Text style={styles.amountValue}>
-                            {discount.currency === '%' ? `${discount.amount}%` : `$${discount.amount}`}
-                        </Text>
-                        <Text style={styles.amountLabel}>OFF</Text>
-                    </View>
-                ) : discount.category === 'Promoción' ? (
-                    <View style={styles.amountContainer}>
-                        <Text style={[styles.amountValue, { color: '#f59e0b' }]}>PROMO</Text>
-                    </View>
-                ) : null}
-
-                {/* Description */}
-                <Text style={styles.sectionHeader}>Detalle</Text>
-                <Text style={styles.description}>
-                    {discount.description || "Aprovechá este beneficio exclusivo presentando tu tarjeta o credencial al momento de pagar. Consultá los términos y condiciones en el sitio web."}
-                </Text>
-
-                {/* Stores */}
-                {discount.stores && discount.stores.length > 0 && (
-                    <>
-                        <Text style={styles.sectionHeader}>Aplica en</Text>
-                        <View style={styles.storesGrid}>
-                            {discount.stores.map(store => (
-                                <View key={store} style={styles.storeBadge}>
-                                    <Text style={styles.storeText}>{store}</Text>
-                                </View>
-                            ))}
-                        </View>
-                    </>
-                )}
-
-                {/* Validity Information */}
-                <View style={styles.validityContainer}>
-                     {(discount.validDays && discount.validDays.length > 0) ? (
-                        <View>
-                            <Text style={styles.validityTitle}>Días Válidos</Text>
-                            <View style={styles.daysGrid}>
-                                {discount.validDays.map(day => (
-                                    <View key={day} style={styles.dayBadge}>
-                                        <Text style={styles.dayText}>{day}</Text>
-                                    </View>
-                                ))}
-                            </View>
-                        </View>
-                     ) : (
-                        <Text style={styles.validGenericText}>Válido todos los días (sujeto a verificación)</Text>
-                     )}
-                </View>
-
-            </View>
-        </ScrollView>
-
-        {/* Floating Action Button Area */}
-        {discount.url ? <View style={styles.fabContainer}>
-             <Pressable 
-                onPress={() => Linking.openURL(discount.url!)}
-                style={({ pressed }) => [styles.fab, pressed && styles.fabPressed]}
+      <ScrollView style={styles.scrollView} contentContainerStyle={{ paddingBottom: 120 }}>
+        <View style={styles.band}>
+          <View style={styles.bandInner}>
+            <Pressable
+              onPress={() => router.back()}
+              accessibilityRole="button"
+              accessibilityLabel="Volver"
+              style={({ pressed }) => [styles.backButton, pressed && styles.backButtonPressed]}
             >
-                <Text style={styles.fabText}>Ir al sitio web</Text>
-                <Ionicons name="open-outline" size={22} color="white" style={{ marginLeft: 8 }} />
+              <Ionicons name="arrow-back" size={22} color={colors.onInk} />
             </Pressable>
-        </View> : null}
+            <Text style={styles.bandMeta}>
+              {discount.bankName} · {discount.category}
+            </Text>
+            <Text style={styles.title} accessibilityRole="header">
+              {discount.title}
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.content}>
+          <View style={styles.sheet}>
+            <MarginRow
+              marginWidth={96}
+              margin={
+                discount.amount != null ? (
+                  discount.currency === '%' ? (
+                    <MarginPct pct={discount.amount} suffix="% off" />
+                  ) : (
+                    <Text style={styles.amountValue}>${discount.amount}</Text>
+                  )
+                ) : discount.category === 'Promoción' ? (
+                  <Text style={styles.promoText}>PROMO</Text>
+                ) : null
+              }
+            >
+              {discount.imageUrl ? (
+                <Image source={{ uri: discount.imageUrl }} style={styles.image} resizeMode="cover" accessibilityIgnoresInvertColors />
+              ) : null}
+              <Text style={styles.sectionHeader}>Detalle</Text>
+              <Text style={styles.description}>
+                {discount.description || "Aprovechá este beneficio exclusivo presentando tu tarjeta o credencial al momento de pagar. Consultá los términos y condiciones en el sitio web."}
+              </Text>
+
+              {discount.stores && discount.stores.length > 0 && (
+                <>
+                  <Text style={styles.sectionHeader}>Aplica en</Text>
+                  <View style={styles.tags}>
+                    {discount.stores.map((store) => (
+                      <View key={store} style={styles.tag}>
+                        <Text style={styles.tagText}>{store}</Text>
+                      </View>
+                    ))}
+                  </View>
+                </>
+              )}
+
+              <Text style={styles.sectionHeader}>Días válidos</Text>
+              {discount.validDays && discount.validDays.length > 0 ? (
+                <View style={styles.tags}>
+                  {discount.validDays.map((day) => (
+                    <View key={day} style={[styles.tag, styles.dayTag]}>
+                      <Text style={[styles.tagText, styles.dayText]}>{day}</Text>
+                    </View>
+                  ))}
+                </View>
+              ) : (
+                <Text style={styles.description}>Válido todos los días (sujeto a verificación)</Text>
+              )}
+            </MarginRow>
+          </View>
+        </View>
+      </ScrollView>
+
+      {discount.url ? (
+        <View style={styles.actionBar}>
+          <Pressable
+            onPress={() => Linking.openURL(discount.url!)}
+            accessibilityRole="link"
+            style={({ pressed }) => [styles.action, pressed && styles.actionPressed]}
+          >
+            <Text style={styles.actionText}>Ir al sitio web</Text>
+            <Ionicons name="open-outline" size={20} color={colors.onInk} style={{ marginLeft: 8 }} />
+          </Pressable>
+        </View>
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f8fafc',
-  },
-  centerContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#f8fafc',
-  },
-  scrollView: {
-    flex: 1,
-  },
-  imageContainer: {
-    height: 320,
-    width: '100%',
-    backgroundColor: '#0f172a',
-    position: 'relative',
-  },
-  heroImage: {
-    width: '100%',
-    height: '100%',
-    opacity: 0.9,
-  },
-  imagePlaceholder: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  placeholderText: {
-    color: '#475569',
-    fontWeight: 'bold',
-  },
-  gradient: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 140,
-  },
+  container: { flex: 1, backgroundColor: colors.bg },
+  centerContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.bg, padding: 24 },
+  scrollView: { flex: 1 },
+  band: { backgroundColor: colors.ink, paddingTop: Platform.OS === 'web' ? 20 : 52, paddingBottom: 28 },
+  bandInner: { width: '100%', maxWidth: CONTENT_WIDTH, alignSelf: 'center', paddingHorizontal: 16 },
   backButton: {
-    position: 'absolute',
-    top: 48,
-    left: 16,
     width: 44,
     height: 44,
-    borderRadius: 22,
-    backgroundColor: 'rgba(0,0,0,0.3)',
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.35)',
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: 10,
-  },
-  backButtonPressed: {
-    backgroundColor: 'rgba(0,0,0,0.5)',
-  },
-  contentCard: {
-    marginTop: -40,
-    backgroundColor: '#ffffff',
-    borderTopLeftRadius: 32,
-    borderTopRightRadius: 32,
-    paddingHorizontal: 24,
-    paddingTop: 32,
-    paddingBottom: 40,
-    minHeight: 500,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: -4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 5,
-  },
-  metaContainer: {
-    flexDirection: 'row',
     marginBottom: 16,
-    alignItems: 'center',
   },
-  bankBadge: {
-    backgroundColor: '#f1f5f9',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 9999,
-    marginRight: 8,
-  },
-  bankBadgeText: {
-    color: '#475569',
-    fontSize: 12,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
-  categoryBadge: {
-    backgroundColor: '#eff6ff', // Blue-50
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 9999,
-  },
-  categoryBadgeText: {
-    color: '#2563eb', // Blue-600
-    fontSize: 12,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: '800',
-    color: '#0f172a',
-    lineHeight: 34,
-    marginBottom: 8,
-  },
-  amountContainer: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    marginBottom: 24,
-  },
-  amountValue: {
-    fontSize: 40,
-    fontWeight: '900',
-    color: '#10b981', // Emerald-500
-  },
-  amountLabel: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#059669', // Emerald-600
-    marginLeft: 4,
-  },
-  sectionHeader: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#1e293b',
-    marginBottom: 8,
-  },
-  description: {
-    fontSize: 16,
-    color: '#475569',
-    lineHeight: 24,
-    marginBottom: 32,
-  },
-  storesGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginBottom: 24,
-  },
-  storeBadge: {
-    backgroundColor: '#f1f5f9',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
-  },
-  storeText: {
-    color: '#475569',
-    fontSize: 13,
-    fontWeight: '600',
-  },
-  validityContainer: {
-    backgroundColor: '#f8fafc',
-    padding: 20,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#e2e8f0',
-    marginBottom: 32,
-  },
-  validityTitle: {
-    fontSize: 12,
-    color: '#94a3b8',
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-    marginBottom: 12,
-  },
-  daysGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  dayBadge: {
-    backgroundColor: '#ffffff',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#e2e8f0',
-    shadowColor: '#64748b',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-  dayText: {
-    color: '#475569',
-    fontSize: 13,
-    fontWeight: '600',
-  },
-  validGenericText: {
-    color: '#94a3b8',
-    fontStyle: 'italic',
-    fontSize: 14,
-  },
-  errorText: {
-    color: '#64748b',
-    fontSize: 16,
-  },
-  fabContainer: {
+  backButtonPressed: { backgroundColor: 'rgba(255,255,255,0.12)' },
+  bandMeta: { ...font.medium, color: colors.onInkMuted, fontSize: 14 },
+  title: { ...font.bold, fontSize: 26, lineHeight: 32, color: colors.onInk, marginTop: 4, letterSpacing: -0.3 },
+  content: { padding: 16, width: '100%', maxWidth: CONTENT_WIDTH, alignSelf: 'center' },
+  sheet: { backgroundColor: colors.card, borderRadius: 6, borderWidth: 1, borderColor: colors.line, padding: 18 },
+  amountValue: { ...font.bold, ...font.figures, fontSize: 25, color: colors.ink },
+  promoText: { ...font.bold, color: colors.warn, fontSize: 16 },
+  image: { width: '100%', height: 180, borderRadius: 4, marginBottom: 16, backgroundColor: colors.bg },
+  sectionHeader: { ...font.bold, fontSize: 16, color: colors.text, marginBottom: 6 },
+  description: { ...font.regular, fontSize: 15, color: colors.muted, lineHeight: 23, marginBottom: 20 },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 20 },
+  tag: { backgroundColor: colors.bg, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 4 },
+  tagText: { ...font.medium, color: colors.text, fontSize: 13 },
+  dayTag: { backgroundColor: colors.inkTint, borderColor: colors.inkTint },
+  dayText: { color: colors.ink, textTransform: 'capitalize' },
+  errorText: { ...font.regular, color: colors.muted, fontSize: 16 },
+  textButton: { marginTop: 12, minHeight: 44, justifyContent: 'center', paddingHorizontal: 16 },
+  textButtonLabel: { ...font.medium, color: colors.ink, fontSize: 15, textDecorationLine: 'underline' },
+  actionBar: {
     position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
-    padding: 20,
-    backgroundColor: '#ffffff',
+    padding: 16,
+    backgroundColor: colors.card,
     borderTopWidth: 1,
-    borderTopColor: '#f1f5f9',
+    borderTopColor: colors.line,
   },
-  fab: {
-    backgroundColor: '#2563eb', // Blue-600
-    paddingVertical: 18,
-    borderRadius: 16,
+  action: {
+    backgroundColor: colors.ink,
+    minHeight: 52,
+    borderRadius: 6,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#2563eb',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 10,
-    elevation: 6,
+    width: '100%',
+    maxWidth: CONTENT_WIDTH,
+    alignSelf: 'center',
   },
-  fabPressed: {
-    backgroundColor: '#1d4ed8', // Blue-700
-    transform: [{ scale: 0.99 }],
-  },
-  fabText: {
-    color: '#ffffff',
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
+  actionPressed: { backgroundColor: colors.inkPressed },
+  actionText: { ...font.bold, color: colors.onInk, fontSize: 17 },
 });
