@@ -4,6 +4,9 @@ import { apiOrigin } from '../../lib/client/api';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSettings } from '../../lib/client/profile';
+import { colors, CONTENT_WIDTH, font, Header, MarginPct, MarginRow, pctSize } from '../../components/ui';
+
+const LIST_WIDTH = 1200;
 
 interface Discount {
   id: string;
@@ -22,7 +25,7 @@ const ALL = "Todos";
 
 const { width } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
-const numColumns = isWeb ? (width > 800 ? 3 : 2) : 1;
+const numColumns = isWeb ? (width > 1100 ? 3 : width > 700 ? 2 : 1) : 1;
 
 export default function HomeScreen() {
   const [discounts, setDiscounts] = useState<Discount[]>([]);
@@ -81,104 +84,73 @@ export default function HomeScreen() {
   }, [discounts, searchQuery, selectedBank, settings.sources]);
 
   const renderItem = ({ item }: { item: Discount }) => (
-    <Pressable 
-      style={({ pressed }) => [
-        styles.card,
-        pressed && styles.cardPressed
-      ]}
+    <Pressable
+      style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
       onPress={() => router.push(`/discount/${encodeURIComponent(item.id)}`)}
+      accessibilityRole="link"
+      accessibilityLabel={`${item.title}, ${item.bankName}`}
     >
-      <View style={styles.cardContent}>
-        {item.imageUrl ? (
-          <Image source={{ uri: item.imageUrl }} style={styles.cardImage} resizeMode="cover" />
-        ) : (
-            <View style={[styles.cardImage, styles.cardPlaceholder]}>
-                <Text style={styles.placeholderText}>No Image</Text>
-            </View>
-        )}
-        
-        <View style={styles.cardDetails}>
-            <View>
-                <View style={styles.cardHeader}>
-                    <View style={styles.bankBadge}>
-                        <Text style={styles.bankBadgeText}>{item.bankName}</Text>
-                    </View>
-                    {item.amount != null ? (
-                        <View style={styles.discountBadge}>
-                            <Text style={styles.discountText}>
-                                {item.currency === '%' ? `${item.amount}% OFF` : `$${item.amount}`}
-                            </Text>
-                        </View>
-                    ) : item.category === 'Promoción' ? (
-                        <View style={[styles.discountBadge, styles.promoBadge]}>
-                            <Text style={[styles.discountText, styles.promoText]}>PROMO</Text>
-                        </View>
-                    ) : null}
-                </View>
-                <Text style={styles.cardTitle} numberOfLines={2}>{item.title}</Text>
-            </View>
-            
-            <View style={styles.cardFooter}>
-                 <Text style={styles.categoryText}>{item.category}</Text>
-                 {item.stores && item.stores.length > 0 && (
-                     <Text style={styles.storesText} numberOfLines={1}>
-                         {item.stores.slice(0, 3).join(' · ')}
-                         {item.stores.length > 3 ? ` +${item.stores.length - 3} más` : ''}
-                     </Text>
-                 )}
-            </View>
-        </View>
-      </View>
+      <MarginRow margin={<DiscountFigure item={item} />} marginWidth={76}>
+        <Text style={styles.bankName} numberOfLines={1}>
+          {item.bankName}
+        </Text>
+        <Text style={styles.cardTitle} numberOfLines={2}>
+          {item.title}
+        </Text>
+        <Text style={styles.categoryText} numberOfLines={1}>
+          {item.category}
+          {item.stores && item.stores.length > 0
+            ? ` · ${item.stores.slice(0, 3).join(' · ')}${item.stores.length > 3 ? ` +${item.stores.length - 3} más` : ''}`
+            : ''}
+        </Text>
+      </MarginRow>
     </Pressable>
   );
+
+  const status = scraping
+    ? 'Actualizando descuentos…'
+    : lastUpdated
+      ? `Actualizado: ${lastUpdated}${failed.length > 0 ? ` · sin respuesta: ${failed.join(', ')}` : ''}`
+      : 'Tocá ↺ para cargar descuentos';
 
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
-      
-      {/* Header Area */}
-      <View style={styles.header}>
-        <View style={styles.headerRow}>
-          <View>
-            <Text style={styles.welcomeText}>Beneficios de bancos y clubes</Text>
-            <Text style={styles.appTitle}>Explorar</Text>
-          </View>
+
+      <Header
+        title="Explorar"
+        width={LIST_WIDTH - 24}
+        subtitle="Beneficios de bancos y clubes"
+        right={
           <Pressable
             onPress={triggerScrape}
             disabled={scraping}
-            style={({ pressed }) => [
-              styles.refreshButton,
-              (pressed || scraping) && styles.refreshButtonActive,
-            ]}
+            accessibilityRole="button"
+            accessibilityLabel="Actualizar beneficios"
+            style={({ pressed }) => [styles.refreshButton, (pressed || scraping) && styles.refreshButtonActive]}
           >
-            {scraping
-              ? <ActivityIndicator size="small" color="#ffffff" />
-              : <Ionicons name="refresh" size={20} color="#ffffff" />
-            }
+            {scraping ? <ActivityIndicator size="small" color={colors.onInk} /> : <Ionicons name="refresh" size={20} color={colors.onInk} />}
           </Pressable>
-        </View>
-        <Text style={styles.subtitle}>
-          {scraping
-            ? 'Actualizando descuentos...'
-            : lastUpdated
-            ? `Actualizado: ${lastUpdated}${failed.length > 0 ? ` · sin respuesta: ${failed.join(', ')}` : ''}`
-            : 'Tocá ↺ para cargar descuentos'}
+        }
+      >
+        <Text style={styles.status} accessibilityLiveRegion="polite">
+          {status}
         </Text>
-        
-        {/* Search Bar */}
         <View style={styles.searchContainer}>
-            <Ionicons name="search" size={20} color="#94a3b8" style={styles.searchIcon} />
-            <TextInput 
-                placeholder="Buscar por marca o rubro..." 
-                placeholderTextColor="#94a3b8"
-                style={styles.searchInput}
-                value={searchQuery}
-                onChangeText={setSearchQuery}
-            />
+          <Ionicons name="search" size={18} color={colors.muted} style={styles.searchIcon} />
+          <TextInput
+            placeholder="Buscar por marca o rubro…"
+            placeholderTextColor={colors.faint}
+            style={styles.searchInput}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            accessibilityLabel="Buscar beneficios"
+            autoCorrect={false}
+            returnKeyType="search"
+          />
         </View>
-      </View>
+      </Header>
 
-      {/* Filters */}
       <View style={styles.filterContainer}>
         <FlatList
           data={banks}
@@ -188,38 +160,34 @@ export default function HomeScreen() {
           renderItem={({ item }) => (
             <Pressable
               onPress={() => setSelectedBank(item)}
-              style={[
-                styles.filterPill,
-                selectedBank === item && styles.filterPillSelected
-              ]}
+              accessibilityRole="button"
+              accessibilityState={{ selected: selectedBank === item }}
+              style={[styles.filterPill, selectedBank === item && styles.filterPillSelected]}
             >
-              <Text style={[
-                styles.filterText,
-                selectedBank === item && styles.filterTextSelected
-              ]}>{item}</Text>
+              <Text style={[styles.filterText, selectedBank === item && styles.filterTextSelected]}>{item}</Text>
             </Pressable>
           )}
-          keyExtractor={item => item}
+          keyExtractor={(item) => item}
         />
       </View>
 
-      {/* List */}
       {loading ? (
         <View style={styles.centerContainer}>
-            <ActivityIndicator size="large" color="#3b82f6" />
-            <Text style={styles.loadingText}>Buscando descuentos...</Text>
+          <ActivityIndicator size="large" color={colors.ink} />
+          <Text style={styles.loadingText}>Buscando descuentos…</Text>
         </View>
       ) : (
         <FlatList
           data={filteredDiscounts}
           renderItem={renderItem}
-          keyExtractor={item => item.id}
+          keyExtractor={(item) => item.id}
+          style={styles.list}
           contentContainerStyle={styles.listContent}
           numColumns={numColumns}
           key={numColumns} // Force re-render on layout change
           ListEmptyComponent={
             <View style={styles.centerContainer}>
-                <Text style={styles.emptyText}>{error ?? 'No se encontraron descuentos'}</Text>
+              <Text style={styles.emptyText}>{error ?? 'No se encontraron descuentos'}</Text>
             </View>
           }
         />
@@ -228,227 +196,81 @@ export default function HomeScreen() {
   );
 }
 
+/** The margin carries the figure: the discount on the magnitude ramp, plus the bank's image when it has one. */
+function DiscountFigure({ item }: { item: Discount }) {
+  return (
+    <View style={styles.figure}>
+      {item.imageUrl ? <Image source={{ uri: item.imageUrl }} style={styles.thumb} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
+      {item.amount == null ? (
+        item.category === 'Promoción' ? <Text style={styles.promoText}>PROMO</Text> : null
+      ) : item.currency === '%' ? (
+        <MarginPct pct={item.amount} />
+      ) : (
+        <Text style={[styles.amountText, { fontSize: pctSize(0) }]}>${item.amount}</Text>
+      )}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f8fafc',
-  },
-  centerContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: 50,
-  },
-  header: {
-    backgroundColor: '#0f172a',
-    paddingTop: 40,
-    paddingBottom: 24,
-    paddingHorizontal: 20,
-    borderBottomLeftRadius: 32,
-    borderBottomRightRadius: 32,
-    marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 5,
-  },
-  headerRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-  },
+  container: { flex: 1, backgroundColor: colors.bg },
+  centerContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', marginTop: 50, paddingHorizontal: 24 },
   refreshButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: 'rgba(255,255,255,0.15)',
+    width: 44,
+    height: 44,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.35)',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 4,
   },
-  refreshButtonActive: {
-    backgroundColor: 'rgba(255,255,255,0.08)',
-  },
+  refreshButtonActive: { backgroundColor: 'rgba(255,255,255,0.12)' },
+  status: { ...font.regular, color: colors.onInkMuted, fontSize: 13, lineHeight: 18, marginTop: 6 },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    marginTop: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
-  },
-  searchIcon: {
-    marginRight: 8,
-  },
-  searchInput: {
-    flex: 1,
-    color: '#ffffff',
-    paddingVertical: 10,
-    fontSize: 14,
-  },
-  welcomeText: {
-    color: '#94a3b8',
-    fontSize: 12,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-    marginBottom: 4,
-  },
-  appTitle: {
-    color: '#ffffff',
-    fontSize: 32,
-    fontWeight: '800',
-  },
-  subtitle: {
-    color: '#94a3b8',
-    fontSize: 16,
-    marginTop: 4,
-  },
-  filterContainer: {
-    marginBottom: 16,
-  },
-  filterListContent: {
-    paddingHorizontal: 16,
-  },
-  filterPill: {
-    marginRight: 12,
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 9999,
-    borderWidth: 1,
-    borderColor: '#e2e8f0',
-    backgroundColor: '#ffffff',
-  },
-  filterPillSelected: {
-    backgroundColor: '#3b82f6', // Blue-500
-    borderColor: '#3b82f6',
-    shadowColor: '#3b82f6',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 4,
-  },
-  filterText: {
-    color: '#475569',
-    fontSize: 13,
-    fontWeight: '600',
-    letterSpacing: 0.5,
-  },
-  filterTextSelected: {
-    color: '#ffffff',
-    fontWeight: '700',
-  },
-  listContent: {
-    paddingBottom: 100,
-    paddingHorizontal: 16,
-  },
-  card: {
-    backgroundColor: '#ffffff',
-    marginBottom: 16,
-    borderRadius: 16,
-    shadowColor: '#64748b',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 2,
-    borderWidth: 1,
-    borderColor: '#f1f5f9',
-    overflow: 'hidden',
-    flex: 1,
-    marginHorizontal: isWeb ? 8 : 0, // Gutter for grid
-  },
-  cardPressed: {
-    transform: [{ scale: 0.98 }],
-    opacity: 0.9,
-  },
-  cardContent: {
-    flexDirection: 'row',
-  },
-  cardImage: {
-    width: 110,
-    height: 110,
-    backgroundColor: '#cbd5e1',
-  },
-  cardPlaceholder: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  placeholderText: {
-    color: '#94a3b8',
-    fontSize: 10,
-  },
-  cardDetails: {
-    flex: 1,
-    padding: 16,
-    justifyContent: 'space-between',
-  },
-  cardHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: 8,
-  },
-  bankBadge: {
-    backgroundColor: '#f1f5f9',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    backgroundColor: colors.card,
     borderRadius: 6,
+    paddingHorizontal: 12,
+    marginTop: 14,
+    minHeight: 44,
   },
-  bankBadgeText: {
-    color: '#475569',
-    fontSize: 10,
-    fontWeight: 'bold',
-    textTransform: 'uppercase',
+  searchIcon: { marginRight: 8 },
+  searchInput: { ...font.regular, flex: 1, color: colors.text, paddingVertical: 10, fontSize: 15 },
+  filterContainer: { paddingVertical: 12, width: '100%', maxWidth: LIST_WIDTH - 8, alignSelf: 'center' },
+  filterListContent: { paddingHorizontal: 16, gap: 8 },
+  filterPill: {
+    paddingHorizontal: 14,
+    minHeight: 36,
+    justifyContent: 'center',
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.card,
   },
-  discountBadge: {
-    backgroundColor: '#ecfdf5', // Emerald-50
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 9999,
+  filterPillSelected: { backgroundColor: colors.ink, borderColor: colors.ink },
+  filterText: { ...font.medium, color: colors.text, fontSize: 14 },
+  filterTextSelected: { color: colors.onInk },
+  list: { width: '100%', maxWidth: LIST_WIDTH, alignSelf: 'center' },
+  listContent: { paddingBottom: 100, paddingHorizontal: 12 },
+  card: {
+    flex: 1,
+    backgroundColor: colors.card,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: colors.line,
+    padding: 14,
+    marginBottom: 12,
+    marginHorizontal: 4,
   },
-  discountText: {
-    color: '#047857', // Emerald-700
-    fontSize: 11,
-    fontWeight: '800',
-  },
-  promoBadge: {
-    backgroundColor: '#fef3c7',
-  },
-  promoText: {
-    color: '#92400e',
-  },
-  cardTitle: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#1e293b',
-    lineHeight: 22,
-    marginRight: 4,
-  },
-  cardFooter: {
-    marginTop: 8,
-  },
-  categoryText: {
-    fontSize: 12,
-    color: '#94a3b8',
-    fontWeight: '500',
-  },
-  storesText: {
-    fontSize: 11,
-    color: '#64748b',
-    fontWeight: '500',
-    marginTop: 2,
-  },
-  loadingText: {
-    color: '#94a3b8',
-    marginTop: 16,
-    fontWeight: '500',
-  },
-  emptyText: {
-    color: '#94a3b8',
-    fontSize: 16,
-    fontWeight: '500',
-  },
+  cardPressed: { borderColor: colors.ink, backgroundColor: '#FAFBFE' },
+  figure: { gap: 6 },
+  thumb: { width: 56, height: 56, borderRadius: 4, backgroundColor: colors.bg },
+  amountText: { ...font.bold, ...font.figures, color: colors.ink },
+  promoText: { ...font.bold, color: colors.warn, fontSize: 14 },
+  bankName: { ...font.medium, color: colors.muted, fontSize: 13 },
+  cardTitle: { ...font.bold, fontSize: 16, color: colors.text, lineHeight: 21, marginTop: 2 },
+  categoryText: { ...font.regular, fontSize: 13, color: colors.muted, marginTop: 6 },
+  loadingText: { ...font.regular, color: colors.muted, marginTop: 16, fontSize: 15 },
+  emptyText: { ...font.regular, color: colors.muted, fontSize: 15, textAlign: 'center' },
 });
