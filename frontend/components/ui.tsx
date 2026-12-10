@@ -19,7 +19,6 @@ export const colors = {
   bg: '#F2F4F9',
   card: '#FFFFFF',
   margin: '#C92F36',
-  marginTint: '#FBEAEA',
   highlight: '#FFE14D',
   warn: '#8A3A0C',
   warnBg: '#FCE4D3',
@@ -129,12 +128,11 @@ export function Total({ value, size = 20, color = colors.text }: { value: string
   );
 }
 
-type Tone = 'neutral' | 'good' | 'warn' | 'brand';
+type Tone = 'neutral' | 'warn' | 'brand';
 
 export function Badge({ label, tone = 'neutral' }: { label: string; tone?: Tone }) {
   const palette = {
     neutral: { bg: colors.bg, fg: colors.muted, border: colors.line },
-    good: { bg: colors.highlight, fg: colors.text, border: colors.highlight },
     warn: { bg: colors.warnBg, fg: colors.warn, border: colors.warnBg },
     brand: { bg: colors.inkTint, fg: colors.ink, border: colors.inkTint },
   }[tone];
