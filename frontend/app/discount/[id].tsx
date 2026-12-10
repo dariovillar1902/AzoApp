@@ -164,8 +164,8 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   centerContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.bg, padding: 24 },
   scrollView: { flex: 1 },
-  band: { backgroundColor: colors.ink, paddingTop: Platform.OS === 'web' ? 20 : 52, paddingBottom: 28, paddingHorizontal: 16 },
-  bandInner: { width: '100%', maxWidth: CONTENT_WIDTH, alignSelf: 'center' },
+  band: { backgroundColor: colors.ink, paddingTop: Platform.OS === 'web' ? 20 : 52, paddingBottom: 28 },
+  bandInner: { width: '100%', maxWidth: CONTENT_WIDTH, alignSelf: 'center', paddingHorizontal: 16 },
   backButton: {
     width: 44,
     height: 44,

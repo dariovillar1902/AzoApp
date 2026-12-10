@@ -87,12 +87,16 @@ export function MarginRow({ margin, children, marginWidth = 72 }: { margin: Reac
   );
 }
 
+const MAX_MARGIN_WORD = 7;
+
 /** "jueves 22/10" -> two short lines that fit the margin. */
 export function MarginDay({ label }: { label: string }) {
   const [first, ...rest] = label.split(' ');
+  // "miércoles" does not fit the margin column; three letters do.
+  const day = first.length > MAX_MARGIN_WORD ? `${first.slice(0, 3)}.` : first;
   return (
-    <View>
-      <Text style={styles.marginDay}>{first}</Text>
+    <View accessible accessibilityLabel={label}>
+      <Text style={styles.marginDay}>{day}</Text>
       {rest.length > 0 ? <Text style={styles.marginDate}>{rest.join(' ')}</Text> : null}
     </View>
   );
@@ -164,9 +168,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.ink,
     paddingTop: Platform.OS === 'web' ? 28 : 56,
     paddingBottom: 20,
-    paddingHorizontal: 16,
   },
-  headerInner: { width: '100%', alignSelf: 'center' },
+  headerInner: { width: '100%', alignSelf: 'center', paddingHorizontal: 16 },
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   title: { ...font.bold, color: colors.onInk, fontSize: 28, lineHeight: 34, letterSpacing: -0.4 },
   subtitle: { ...font.regular, color: colors.onInkMuted, fontSize: 14, lineHeight: 20, marginTop: 4 },

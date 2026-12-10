@@ -119,7 +119,7 @@ export default function HomeScreen() {
 
       <Header
         title="Explorar"
-        width={LIST_WIDTH - 24}
+        width={LIST_WIDTH}
         subtitle="Beneficios de bancos y clubes"
         right={
           <Pressable
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
   },
   searchIcon: { marginRight: 8 },
   searchInput: { ...font.regular, flex: 1, color: colors.text, paddingVertical: 10, fontSize: 15 },
-  filterContainer: { paddingVertical: 12, width: '100%', maxWidth: LIST_WIDTH - 8, alignSelf: 'center' },
+  filterContainer: { paddingVertical: 12, width: '100%', maxWidth: LIST_WIDTH, alignSelf: 'center' },
   filterListContent: { paddingHorizontal: 16, gap: 8 },
   filterPill: {
     paddingHorizontal: 14,
